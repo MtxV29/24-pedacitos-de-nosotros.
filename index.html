@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#681d2a">
+  <meta name="description" content="24 pedacitos de nosotros: un calendario de Adviento hecho con amor.">
+  <title>24 pedacitos de nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio"><span class="brand-mark">✦</span> 24 pedacitos <i>de nosotros</i></a>
+    <div class="top-actions">
+      <button class="button button-ghost small" id="demoToggle" type="button">✧ Modo Demo</button>
+      <button class="button button-gold small" id="shareTop" type="button">Compartir ↗</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="creatorView" class="view">
+      <section class="hero creator-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">UNA NAVIDAD, 24 FORMAS DE DECIR TE QUIERO</p>
+          <h1>24 pedacitos<br><em>de nosotros</em></h1>
+          <p class="hero-sub">Un pequeño regalo para abrir despacito, una mañana a la vez.</p>
+          <div class="hero-actions">
+            <button class="button button-gold" id="startEditing">Crear mi calendario <span>→</span></button>
+            <span class="tiny-note">Hecho con cariño, solo para ustedes.</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="ornament ornament-one">✦</div>
+          <div class="hero-photo" id="heroPhoto"><span>♡</span><small>Tu foto favorita aquí</small></div>
+          <div class="ribbon">PARA TI</div>
+          <div class="ornament ornament-two">✧</div>
+        </div>
+      </section>
+
+      <section class="editor-panel" id="editorPanel">
+        <div class="section-heading">
+          <div><p class="eyebrow">TU REGALO PERSONALIZADO</p><h2>Primero, lo más importante</h2></div>
+          <span class="step-pill">01 / PORTADA</span>
+        </div>
+        <div class="cover-editor">
+          <div class="form-grid">
+            <label>Tu nombre<input id="senderName" maxlength="40" placeholder="¿Quién prepara la sorpresa?"></label>
+            <label>Nombre de quien lo recibe<input id="receiverName" maxlength="40" placeholder="¿Para quién es?"></label>
+            <label class="full">Mensaje de portada<textarea id="coverMessage" rows="3" maxlength="500" placeholder="Este diciembre quería regalarte algo distinto..."></textarea></label>
+            <label class="file-label">Foto de portada<input id="coverImage" type="file" accept="image/*"><span class="file-hint">Elegir una foto · JPG, PNG o WEBP</span></label>
+          </div>
+          <div class="cover-preview" id="coverPreview"><div class="preview-placeholder">♡<span>Tu portada aparecerá aquí</span></div></div>
+        </div>
+      </section>
+
+      <section class="calendar-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">24 SORPRESAS, UNA POR MAÑANA</p><h2>Prepara cada pedacito</h2><p class="muted">Toca una puerta para añadir su sorpresa.</p></div>
+          <span class="step-pill">02 / CALENDARIO</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-copy"><strong id="progressText">Llevas 0/24 puertas listas</strong><span id="progressPercent">0%</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+        <div class="calendar-grid" id="creatorGrid"></div>
+      </section>
+
+      <section class="share-panel">
+        <div class="share-icon">✉</div>
+        <div class="share-copy"><p class="eyebrow">EL REGALO ESTÁ CASI LISTO</p><h2>Un link, 24 sorpresas.</h2><p>Cuando termines, genera tu enlace y envíalo por WhatsApp. Tu persona especial podrá abrirlo desde su celular.</p></div>
+        <div class="share-actions"><button class="button button-gold" id="generateLink">Generar mi link ↗</button><button class="button button-outline" id="whatsappButton">Compartir por WhatsApp</button></div>
+        <div class="link-result" id="linkResult" hidden><input id="shareUrl" readonly aria-label="Enlace del calendario"><button class="button button-dark" id="copyLink">Copiar link</button><p id="linkNotice"></p></div>
+      </section>
+      <p class="footer-note">Creado con ♥ para hacer diciembre un poquito más especial.</p>
+    </section>
+
+    <section id="recipientView" class="view" hidden>
+      <section class="recipient-hero">
+        <p class="eyebrow">UNA SORPRESA PARA CADA MAÑANA</p>
+        <h1>24 pedacitos<br><em>de nosotros</em></h1>
+        <p class="dedication" id="dedication"></p>
+        <div class="recipient-cover" id="recipientCover" hidden></div>
+        <p class="cover-words" id="recipientMessage"></p>
+        <div class="date-line"><span>✦</span> DICIEMBRE, UN DÍA A LA VEZ <span>✦</span></div>
+      </section>
+      <section class="calendar-section recipient-calendar">
+        <div class="recipient-heading"><div><p class="eyebrow">TU CALENDARIO</p><h2>Abre una sorpresa</h2></div><span class="days-count" id="openedCount">0 de 24 descubiertas</span></div>
+        <div class="calendar-grid" id="recipientGrid"></div>
+        <p class="lock-hint">Las sorpresas se desbloquean cada día. Las puertas que ya abriste siempre estarán aquí. ♡</p>
+      </section>
+      <p class="footer-note">Con todo mi cariño. ♥</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="doorEditor" hidden>
+    <section class="modal editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <button class="close-button" data-close="doorEditor" aria-label="Cerrar">×</button>
+      <p class="eyebrow">CADA DETALLE CUENTA</p><h2 id="editorTitle">Puerta 1</h2>
+      <label>Tipo de sorpresa
+        <select id="doorType">
+          <option value="photo">Foto + texto</option><option value="letter">Carta larga</option><option value="audio">Nota de voz</option><option value="video">Video</option><option value="song">Canción</option><option value="coupon">Vale / Cupón</option>
+        </select>
+      </label>
+      <label>Título de esta sorpresa<input id="doorTitle" maxlength="80" placeholder="Un recuerdo que me encanta"></label>
+      <div id="doorFields"></div>
+      <div class="modal-actions"><button class="button button-outline" id="clearDoor">Vaciar puerta</button><button class="button button-gold" id="saveDoor">Guardar sorpresa ♥</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="contentModal" hidden>
+    <section class="modal content-modal" role="dialog" aria-modal="true" aria-labelledby="contentTitle">
+      <button class="close-button" data-close="contentModal" aria-label="Cerrar">×</button>
+      <div class="content-sparkle">✦</div><p class="eyebrow" id="contentDay">UN PEDACITO PARA TI</p>
+      <h2 id="contentTitle"></h2><div id="contentBody" class="content-body"></div>
+      <button class="button button-dark back-button" data-close="contentModal">Volver al calendario ♥</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
