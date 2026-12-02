@@ -69,6 +69,11 @@
         <div class="calendar-grid" id="creatorGrid"></div>
       </section>
 
+      <section class="share-panel" id="statsPanel" style="margin-top:28px">
+        <div class="share-icon">◷</div><div class="share-copy"><p class="eyebrow">SOLO PARA QUIEN CREÓ EL CALENDARIO</p><h2>Estadísticas de aperturas</h2><p>Cada vez que alguien abra el enlace se registrará una visita, incluso si vuelve a entrar desde el mismo dispositivo.</p></div>
+        <div class="form-grid stats-access"><label>ID del calendario<input id="statsCalendarId" autocomplete="off" placeholder="Pega el ID del calendario"></label><label>Clave privada<input id="statsToken" type="password" autocomplete="off" placeholder="Clave privada del creador"></label><button class="button button-gold" id="loadStats" type="button">Ver estadísticas</button></div>
+        <div id="statsResult" class="stats-result" hidden><div class="stats-total"><strong id="statsTotal">0</strong><span>aperturas totales</span></div><h3>Historial de aperturas</h3><div id="statsHistory" class="stats-history"></div><p class="file-hint">Se muestran las 500 aperturas más recientes. Las horas corresponden a Chile continental.</p></div>
+      </section>
       <section class="share-panel" id="sharePanel">
         <div class="share-icon">✉</div>
         <div class="share-copy"><p class="eyebrow">EL REGALO ESTÁ CASI LISTO</p><h2>Un link, 24 sorpresas.</h2><p>Cuando termines, genera tu enlace y envíalo por WhatsApp. Tu persona especial podrá abrirlo desde su celular.</p></div>
@@ -121,6 +126,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261129-4"></script>
+  <script src="app.js?v=20261202-1"></script>
 </body>
 </html>
