@@ -5,3 +5,38 @@
 
 /* Private visit statistics */
 .stats-access{margin-top:18px;gap:12px;align-items:end}.stats-access .button{align-self:end;min-height:46px}.stats-result{margin-top:22px;padding:20px;border:1px solid rgba(104,29,42,.16);border-radius:16px;background:#fffaf2}.stats-total{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;color:#681d2a}.stats-total strong{font-family:'Playfair Display',serif;font-size:3rem;line-height:1}.stats-total span{font-size:.95rem;color:#705d55}.stats-result h3{font-family:'Playfair Display',serif;color:#542633;font-size:1.25rem;margin:8px 0 12px}.stats-history{display:grid;gap:8px;max-height:360px;overflow:auto}.stats-visit{display:flex;justify-content:space-between;gap:16px;padding:11px 12px;border-bottom:1px solid rgba(104,29,42,.12);font-size:.92rem;color:#542633}.stats-visit time{font-variant-numeric:tabular-nums;color:#806b60;text-align:right}@media(max-width:600px){.stats-visit{font-size:.82rem}.stats-access{grid-template-columns:1fr}}
+
+
+/* Statistics panel layout: keep the form and history full-width */
+#statsPanel{
+  display:grid;
+  grid-template-columns:60px minmax(0,1fr);
+  align-items:start;
+  gap:18px 22px;
+  width:100%;
+  min-width:0;
+}
+#statsPanel .share-icon{grid-column:1;grid-row:1}
+#statsPanel .share-copy{grid-column:2;min-width:0}
+#statsPanel .stats-access{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  align-items:end;
+  width:100%;
+  min-width:0;
+}
+#statsPanel .stats-access label{min-width:0}
+#statsPanel .stats-access input{min-width:0}
+#statsPanel #statsResult{
+  grid-column:1/-1;
+  width:100%;
+  min-width:0;
+}
+#statsPanel .stats-history{width:100%;min-width:0}
+@media(max-width:760px){
+  #statsPanel{grid-template-columns:46px minmax(0,1fr);gap:14px}
+  #statsPanel .stats-access{grid-template-columns:minmax(0,1fr)}
+  #statsPanel .stats-access .button{width:100%}
+  #statsPanel .stats-visit{flex-wrap:wrap}
+}
