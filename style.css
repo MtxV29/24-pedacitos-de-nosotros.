@@ -40,3 +40,24 @@
   #statsPanel .stats-access .button{width:100%}
   #statsPanel .stats-visit{flex-wrap:wrap}
 }
+
+
+/* Force the statistics result card to span the complete panel */
+#statsPanel #statsResult{
+  grid-column:1 / -1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  display:block;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  box-sizing:border-box;
+}
+#statsPanel .stats-total,
+#statsPanel .stats-result h3,
+#statsPanel .stats-history,
+#statsPanel .stats-result .file-hint{
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+}
