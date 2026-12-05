@@ -61,3 +61,6 @@
   max-width:none;
   box-sizing:border-box;
 }
+
+/* Creator account access */
+.account-panel{margin:0 0 34px;padding:26px 30px;background:#fffaf2;border:1px solid #e9ddcc;border-radius:12px;box-shadow:0 12px 35px #35151b12;display:grid;grid-template-columns:1fr;gap:16px}.account-heading{display:flex;align-items:center;gap:16px}.account-icon{width:48px;height:48px;flex:0 0 48px;border:1px solid #c69b55;border-radius:50%;display:grid;place-items:center;color:#681d2a;font-size:23px}.account-heading h2{font:600 25px 'Playfair Display',serif;color:#681d2a;margin:0 0 6px}.account-heading p:not(.eyebrow){font-size:12px;color:#806b60;margin:0;line-height:1.6}.account-login{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.account-login label{min-width:0}.account-buttons{display:flex;gap:10px;flex-wrap:wrap}.account-login .account-buttons{grid-column:1/-1}.account-logged p{font-size:13px;color:#542633}.account-status{margin:0;padding:11px 14px;border-radius:7px;background:#f4ecdf;color:#315c49;font-size:12px;line-height:1.5;overflow-wrap:anywhere}@media(max-width:650px){.account-panel{padding:22px 18px}.account-login{grid-template-columns:1fr}.account-login .account-buttons{grid-column:auto}.account-buttons .button{flex:1}}
